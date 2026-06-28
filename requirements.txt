@@ -1,0 +1,14 @@
+# ── Core detection & tracking ─────────────────────────────────────────────────
+ultralytics>=8.4.0      # YOLO26 + ByteTrack/BoT-SORT built-in
+opencv-python>=4.8.0    # video capture, frame processing, display
+
+# ── Terminal UI ───────────────────────────────────────────────────────────────
+rich>=13.0.0            # live stats table, colored logs, panels
+
+# ── YouTube streaming (optional) ──────────────────────────────────────────────
+yt-dlp>=2024.1.0        # extract direct stream URL from YouTube links
+
+# ── Core dependencies (auto-installed by ultralytics, listed for clarity) ─────
+torch>=2.0.0
+torchvision>=0.15.0
+numpy>=1.24.0
