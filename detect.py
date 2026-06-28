@@ -1,30 +1,3 @@
-"""
-Real-Time Object Detection & Tracking
-CodeAlpha Task 4 — Object Detection and Tracking
-
-Uses YOLO26 (Ultralytics) + ByteTrack for detection and tracking.
-
-Usage:
-    # Webcam
-    python detect.py --source 0
-
-    # Video file
-    python detect.py --source video.mp4
-
-    # HTTP/RTSP stream
-    python detect.py --source rtsp://192.168.1.1/stream
-    python detect.py --source http://camera.example.com/stream
-
-    # YouTube URL (requires yt-dlp)
-    python detect.py --source "https://youtu.be/..." --youtube
-
-    # Save output video
-    python detect.py --source video.mp4 --save
-
-    # Custom options
-    python detect.py --source 0 --model yolo26s.pt --tracker bytetrack --conf 0.3 --save
-"""
-
 import argparse
 import sys
 import time
@@ -359,11 +332,11 @@ def parse_args():
     )
     parser.add_argument("--source",  default="0",
                         help="Input source: 0 (webcam), path/to/video.mp4, http://..., rtsp://...")
-    parser.add_argument("--model",   default="yolo26s.pt",
+    parser.add_argument("--model",   default="yolo26m.pt",
                         help="YOLO26 model: yolo26n.pt (fastest) → yolo26x.pt (most accurate)")
-    parser.add_argument("--tracker", default="bytetrack",
+    parser.add_argument("--tracker", default="botsort",
                         choices=["bytetrack", "botsort"],
-                        help="Tracking algorithm. bytetrack=fast, botsort=robust to occlusion")
+                        help="Tracking algorithm. botsort=robust to occlusion (default), bytetrack=faster")
     parser.add_argument("--conf",    type=float, default=0.25,
                         help="Detection confidence threshold (0-1)")
     parser.add_argument("--iou",     type=float, default=0.45,
